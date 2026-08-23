@@ -1,0 +1,52 @@
+﻿pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Restore') {
+            steps {
+                bat 'dotnet restore'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'dotnet build --configuration Release --no-restore'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                bat '''
+                    if exist Package rmdir /S /Q Package
+                    mkdir Package
+
+                    copy bin\\Release\\net8.0-windows\\CICD.RevitTest.dll Package\\
+                    copy CICD.RevitTest.addin Package\\
+                '''
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'Package/**', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
