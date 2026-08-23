@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+
+	<AddIn Type="Application">
+		<Name>CICD Revit Test</Name>
+		<Assembly>CICD.RevitTest.dll</Assembly>
+		<AddInId>8B7A5D4E-5E2C-4B2A-9F31-123456789ABC</AddInId>
+		<FullClassName>CICD.RevitTest.App</FullClassName>
+		<VendorId>CICD</VendorId>
+		<VendorDescription>CI/CD Revit Test Add-in</VendorDescription>
+	</AddIn>
+
+	<AddIn Type="Command">
+		<Name>Hello World</Name>
+		<Assembly>CICD.RevitTest.dll</Assembly>
+		<AddInId>9C8B6E5F-6F3D-4C3B-A042-23456789ABCD</AddInId>
+		<FullClassName>CICD.RevitTest.HelloWorldCommand</FullClassName>
+		<VendorId>CICD</VendorId>
+		<VendorDescription>CI/CD Revit Test Add-in</VendorDescription>
+	</AddIn>
+
+</RevitAddIns>
